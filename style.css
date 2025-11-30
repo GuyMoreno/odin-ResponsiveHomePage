@@ -1,4 +1,12 @@
-/* בסיס */
+:root {
+  --bg: #fff;
+  --text: #111;
+  --border: #eee;
+  --maxw: 900px;
+  --pad: 40px 20px;
+  --rad: 8px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,97 +15,133 @@
 html,
 body {
   height: 100%;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
 body {
   display: flex;
   flex-direction: column;
-  font-family: Arial, sans-serif;
-  line-height: 1.5;
-  background: #f8f8f8;
-  color: #333;
 }
 
-/* התוכן המרכזי */
-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Header */
 header {
   text-align: center;
-  padding: 40px 20px;
-  background: #4a90e2;
-  color: white;
-  border-radius: 10px;
+  padding: 20px;
+  position: relative;
 }
 header h1 {
   font-size: 2.5rem;
   margin-bottom: 10px;
 }
-header p {
-  font-size: 1rem;
-  max-width: 600px;
-  margin: 0 auto;
+
+.hamburger {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 35px;
+  height: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 1000;
 }
-.social-links {
-  margin-top: 20px;
+.hamburger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--text);
+  border-radius: 1px;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  transform-origin: center;
 }
-.social-links a {
-  color: white;
-  text-decoration: none;
-  margin: 0 10px;
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg);
+}
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg);
 }
 
-/* Projects */
+.menu {
+  max-height: 0;
+  overflow: hidden;
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--rad);
+  padding: 0 10px;
+  transition: max-height 0.5s ease;
+}
+.menu.open {
+  max-height: 100px;
+}
+.menu ul {
+  list-style: none;
+}
+.menu li {
+  margin: 5px 0;
+}
+.menu a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
+}
+
+main {
+  flex: 1;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+}
 .projects {
   display: grid;
   gap: 20px;
-  margin: 40px 0;
+  margin-bottom: 40px;
 }
 .project-card {
-  background: white;
   padding: 20px;
-  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--rad);
   text-align: center;
+  transition: border-color 0.3s;
+}
+.project-card:hover {
+  border-color: var(--text);
+}
+.project-card h3 {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
 }
 .project-card a {
-  color: #4a90e2;
   text-decoration: none;
+  color: var(--text);
+  font-weight: bold;
 }
 
-/* Contact */
-.contact {
-  text-align: center;
-  padding: 40px 20px;
-  background: #fff;
-  border-radius: 10px;
-  margin-top: auto; /* דוחף למטה */
-}
-
-/* Footer */
 footer {
   text-align: center;
   padding: 20px;
   font-size: 0.9rem;
-  color: #777;
+  color: #aaa;
 }
 
-/* רספונסיביות */
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .projects {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 900px) {
   .projects {
     grid-template-columns: repeat(3, 1fr);
-  }
-  header h1 {
-    font-size: 3rem;
-  }
-  header p {
-    font-size: 1.2rem;
   }
 }
