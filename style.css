@@ -1,147 +1,142 @@
-:root {
-  --bg: #fff;
-  --text: #111;
-  --border: #eee;
-  --maxw: 900px;
-  --pad: 40px 20px;
-  --rad: 8px;
-}
+@import url("https://fonts.googleapis.com/css2?family=Vend+Sans:ital,wght@0,300..700;1,300..700&display=swap");
 
-* {
+body {
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-html,
-body {
-  height: 100%;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-}
-body {
-  display: flex;
-  flex-direction: column;
+  font-family: "Vend Sans", sans-serif;
+  min-height: 100vh;
 }
 
-header {
-  text-align: center;
+section {
   padding: 20px;
-  position: relative;
-}
-header h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+  border-bottom: 1px solid #ccc;
 }
 
-.hamburger {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  width: 35px;
-  height: 28px;
+/* About */
+.about {
   display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  z-index: 1000;
-}
-.hamburger span {
-  display: block;
-  height: 2px;
-  width: 100%;
-  background: var(--text);
-  border-radius: 1px;
-  transition: transform 0.4s ease, opacity 0.4s ease;
-  transform-origin: center;
-}
-.hamburger.open span:nth-child(1) {
-  transform: rotate(45deg);
-}
-.hamburger.open span:nth-child(2) {
-  opacity: 0;
-}
-.hamburger.open span:nth-child(3) {
-  transform: rotate(-45deg);
-}
-
-.menu {
-  max-height: 0;
-  overflow: hidden;
-  position: absolute;
-  top: 60px;
-  left: 20px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--rad);
-  padding: 0 10px;
-  transition: max-height 0.5s ease;
-}
-.menu.open {
-  max-height: 100px;
-}
-.menu ul {
-  list-style: none;
-}
-.menu li {
-  margin: 5px 0;
-}
-.menu a {
-  text-decoration: none;
-  color: var(--text);
-  font-weight: bold;
-}
-
-main {
   flex: 1;
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: var(--pad);
-  display: flex;
-  flex-direction: column;
-}
-.projects {
-  display: grid;
+  flex-direction: row;
+  align-items: center;
   gap: 20px;
-  margin-bottom: 40px;
+  background: #f0f0f0;
+  border-radius: 30px;
 }
+
+.about img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: grayscale(100%);
+  transition: filter 0.3s, transform 1s;
+  transform-style: preserve-3d;
+}
+.about img:hover {
+  filter: grayscale(0%);
+  transform: rotateY(180deg);
+}
+
+.about div {
+  max-width: 500px;
+}
+
+/* Projects */
+.projects {
+  flex-direction: column;
+  flex: 2;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+  width: 100%;
+}
+
 .project-card {
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--rad);
+  border: 1px solid #ccc;
+  padding: 10px;
+  border-radius: 8px;
   text-align: center;
-  transition: border-color 0.3s;
-}
-.project-card:hover {
-  border-color: var(--text);
-}
-.project-card h3 {
-  margin-bottom: 10px;
-  font-size: 1.5rem;
-}
-.project-card a {
-  text-decoration: none;
-  color: var(--text);
-  font-weight: bold;
 }
 
-footer {
+/* Contact */
+.contact {
+  background: #f9f9f9;
+  flex-direction: column;
   text-align: center;
-  padding: 20px;
-  font-size: 0.9rem;
-  color: #aaa;
+  flex: 1;
 }
 
-@media (min-width: 600px) {
-  .projects {
+/* Media Queries */
+@media (max-width: 600px) {
+  .about {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .cards {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (min-width: 900px) {
-  .projects {
+
+@media (min-width: 901px) {
+  .about,
+  .projects,
+  .contact {
+    flex: 1;
+  }
+  .cards {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+.project-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.project-card a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; /* מרכוז האייקון והטקסט בתוך הקישור */
+  gap: 5px;
+  text-decoration: none;
+  color: #0077cc;
+  font-weight: bold;
+  /* מרווח קטן מעל ומתחת לקישור כדי להפריד אותו מהכותרת והתיאור */
+  margin: 5px 0 8px 0;
+}
+.project-card a .icon {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.project-card a:hover .icon {
+  transform: scale(1.1); /* מגדיל את האייקון ב-10% כשהעכבר מרחף מעליו */
+}
+
+.project-card p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 20px;
+  min-height: 100vh;
 }

@@ -8,38 +8,111 @@
     <title>Portfolio</title>
   </head>
   <body>
-    <header>
-      <h1>Yug</h1>
-      <button id="menu-btn" class="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav id="menu" class="menu">
-        <ul>
-          <li><a href="mailto:email@example.com">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
-
-    <main>
-      <section class="projects">
-        <div class="project-card">
-          <h3>Project 1</h3>
-          <a href="#">View</a>
-        </div>
-        <div class="project-card">
-          <h3>Project 2</h3>
-          <a href="#">View</a>
-        </div>
-        <div class="project-card">
-          <h3>Project 3</h3>
-          <a href="#">View</a>
+    <div class="wrapper">
+      <!-- שליש 1: About Me -->
+      <section class="about" role="region" aria-labelledby="about-title">
+        <img src="PNG image.png" alt="A picture of me" />
+        <div>
+          <h2 id="about-title">About Me</h2>
+          <p>
+            I'm a web developer, passionate about creating responsive and
+            user-friendly websites.
+          </p>
         </div>
       </section>
-    </main>
 
-    <footer><p>© 2025</p></footer>
-    <script src="index.js"></script>
+      <!-- שליש 2: My Work -->
+      <section class="projects" role="region" aria-labelledby="projects-title">
+        <h2 id="projects-title">My Work</h2>
+        <div class="cards">
+          <article class="project-card">
+            <img src="preview1.jpg" alt="Preview Project 1" />
+            <h3>Project 1</h3>
+            <a
+              href="https://github.com/username/project1"
+              target="_blank"
+              aria-label="GitHub repository for Project 1"
+            >
+              <img src="./github-mark.svg" alt="" class="icon" />
+            </a>
+            <p>A short description of Project 1 goes here.</p>
+          </article>
+
+          <article class="project-card">
+            <img src="preview1.jpg" alt="Preview Project 1" />
+            <h3>Project 2</h3>
+            <a
+              href="https://github.com/username/project1"
+              target="_blank"
+              aria-label="GitHub repository for Project 1"
+            >
+              <img src="./github-mark.svg" alt="" class="icon" />
+            </a>
+            <p>A short description of Project 1 goes here.</p>
+          </article>
+
+          <article class="project-card">
+            <img src="preview1.jpg" alt="Preview Project 1" />
+            <h3>Project 3</h3>
+            <a
+              href="https://github.com/username/project1"
+              target="_blank"
+              aria-label="GitHub repository for Project 1"
+            >
+              <img src="./github-mark.svg" alt="" class="icon" />
+            </a>
+            <p>A short description of Project 1 goes here.</p>
+          </article>
+
+          <article class="project-card">
+            <img src="preview1.jpg" alt="Preview Project 1" />
+            <h3>Project 4</h3>
+            <a
+              href="https://github.com/username/project1"
+              target="_blank"
+              aria-label="GitHub repository for Project 1"
+            >
+              <img src="./github-mark.svg" alt="" class="icon" />
+            </a>
+            <p>A short description of Project 1 goes here.</p>
+          </article>
+
+          <article class="project-card">
+            <img src="preview1.jpg" alt="Preview Project 1" />
+            <h3>Project 5</h3>
+            <a
+              href="https://github.com/username/project1"
+              target="_blank"
+              aria-label="GitHub repository for Project 1"
+            >
+              <img src="./github-mark.svg" alt="" class="icon" />
+            </a>
+            <p>A short description of Project 1 goes here.</p>
+          </article>
+
+          <article class="project-card">
+            <img src="preview1.jpg" alt="Preview Project 1" />
+            <h3>Project 6</h3>
+            <a
+              href="https://github.com/username/project1"
+              target="_blank"
+              aria-label="GitHub repository for Project 1"
+            >
+              <img src="./github-mark.svg" alt="" class="icon" />
+            </a>
+            <p>A short description of Project 1 goes here.</p>
+          </article>
+        </div>
+      </section>
+      <section class="contact" role="region" aria-labelledby="contact-title">
+        <h2>Contact Me</h2>
+        <p>
+          Please get in touch if you think our work could be mutually
+          beneficial!
+        </p>
+        <p>📞 <a href="tel:0500000000">050-0000000</a></p>
+        <p>✉️ <a href="mailto:email@example.com">email@example.com</a></p>
+      </section>
+    </div>
   </body>
 </html>
